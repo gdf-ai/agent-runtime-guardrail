@@ -1,0 +1,58 @@
+[Version]
+Signature   = "$Windows NT$"
+Class       = "ActivityMonitor"
+ClassGuid   = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}
+Provider    = %ProviderString%
+DriverVer   = 03/26/2026,1.0.0.0
+CatalogFile = aiprotect_fs.cat
+
+[DestinationDirs]
+DefaultDestDir          = 12
+AiProtectFs.DriverFiles = 12
+
+[DefaultInstall]
+OptionDesc = %ServiceDescription%
+CopyFiles  = AiProtectFs.DriverFiles
+
+[DefaultInstall.Services]
+AddService = %ServiceName%,,AiProtectFs.Service
+
+[DefaultUninstall]
+DelFiles = AiProtectFs.DriverFiles
+
+[DefaultUninstall.Services]
+DelService = %ServiceName%,0x200
+
+[AiProtectFs.Service]
+DisplayName    = %ServiceName%
+Description    = %ServiceDescription%
+ServiceBinary  = %12%\%DriverName%.sys
+Dependencies   = "FltMgr"
+ServiceType    = 2    ; SERVICE_FILE_SYSTEM_DRIVER
+StartType      = 3    ; SERVICE_DEMAND_START
+ErrorControl   = 1    ; SERVICE_ERROR_NORMAL
+LoadOrderGroup = "FSFilter Activity Monitor"
+AddReg         = AiProtectFs.AddRegistry
+
+[AiProtectFs.AddRegistry]
+HKR,"Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Instances\"%DefaultInstance%,"Altitude",0x00000000,%Altitude%
+HKR,"Instances\"%DefaultInstance%,"Flags",0x00010001,0x0
+
+[AiProtectFs.DriverFiles]
+%DriverName%.sys
+
+[SourceDisksFiles]
+aiprotect_fs.sys = 1,,
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[Strings]
+ProviderString      = "AIProtect"
+ServiceName         = "AiProtectFs"
+ServiceDescription  = "AIProtect File System Monitor"
+DriverName          = "aiprotect_fs"
+DefaultInstance     = "AiProtect Instance"
+Altitude            = "370020"
+DiskName            = "AIProtect Installation Disk"

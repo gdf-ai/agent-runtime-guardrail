@@ -1,0 +1,52 @@
+# Secrets and local config
+.env
+.env.local
+*.pem
+*.pfx
+*.cer
+*.crt
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Build artifacts (Windows kernel drivers)
+*.dll
+*.sys
+*.pdb
+*.obj
+*.lib
+*.exp
+*.cab
+*.cer
+x64/
+x86/
+Debug/
+Release/
+*.aps
+*.user
+.vs/
+
+# Experiment outputs
+runs/
+*.jsonl
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Environment-specific check files
+secureboot_check.txt
+testsign_check.txt
+testsign_result.txt
